@@ -4,16 +4,17 @@ How Qyre proves it is healthy and restartable. Only a full-pipeline run counts a
 
 ## Standard paths
 
-- Runtime: Node 22.22.2+, 24.15+, or 26+; CI uses Node 22. SQLite 13 bundles portable native
-  binaries for supported platforms, so switching Node majors does not require rebuilding it.
-- Bootstrap: `pnpm install`
-- Browser bootstrap: `pnpm exec playwright install chromium`
-- Verification (local): `pnpm check` - requires the live test databases below
-- Verification (same coverage, failing tasks only in output): `pnpm check:quiet`
-- Verification (CI-equivalent, adds E2E): `pnpm check:ci`
-- Delivery gate: `pnpm verify:pr` - detects/starts Docker databases, supplies standard local URLs,
+- Runtime: Bun 1.4.5+ (CI uses the `packageManager` version). Run scripts from the repo root:
+  `bunfig.toml` runs Node-shebang tools such as Vitest and Playwright on Bun. SQLite 13 bundles
+  portable native binaries for supported platforms, so no rebuild is needed.
+- Bootstrap: `bun install`
+- Browser bootstrap: `bunx playwright install chromium`
+- Verification (local): `bun run check` - requires the live test databases below
+- Verification (same coverage, failing tasks only in output): `bun run check:quiet`
+- Verification (CI-equivalent, adds E2E): `bun run check:ci`
+- Delivery gate: `bun run verify:pr` - detects/starts Docker databases, supplies standard local URLs,
   then runs the quieter full package gate plus smoke/full E2E; the pre-push hook invokes it.
-- Start app (dev): `pnpm dev`
+- Start app (dev): `bun run dev`
 - Start product (once implemented): `qyre <database-url>` (engine auto-detected from the target)
 
 ## Verification hierarchy
@@ -48,7 +49,7 @@ Each journey has a repeatable verification path and clear failure signals.
 ### How the connect-and-inspect journey is verified
 
 - `apps/web` E2E `smoke.spec.ts`: always runs, no database required. Confirms the UI boots and the
-  connection screen renders. Part of `pnpm test:e2e` and `pnpm check:ci`.
+  connection screen renders. Part of `bun run test:e2e` and `bun run check:ci`.
 - `connect-and-inspect.spec.ts` runs against Postgres, SQLite, MySQL, and MongoDB. External engines
   require their `QYRE_TEST_*` URL and fail with actionable messages when missing; SQLite manages its
   generated fixture locally.

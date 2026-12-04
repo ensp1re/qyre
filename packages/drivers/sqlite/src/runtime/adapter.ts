@@ -63,10 +63,10 @@ async function loadBetterSqlite3(): Promise<typeof Database> {
   } catch (error) {
     throw Object.assign(
       new Error(
-        "SQLite support needs the native better-sqlite3 binding, which is not installed for this " +
-          `Node version (${process.version}). Postgres, MySQL, and MongoDB work without it. ` +
-          "To use SQLite, reinstall on a Node release with a prebuilt binary (the current LTS), " +
-          `or install build tools so it can compile. Original error: ${(error as Error).message}`
+        "SQLite support needs the native better-sqlite3 binding, which could not be loaded on " +
+          `Bun ${process.versions.bun}. Postgres, MySQL, and MongoDB work without it. ` +
+          "To use SQLite, reinstall Qyre so the optional better-sqlite3 package is present. " +
+          `Original error: ${(error as Error).message}`
       ),
       { statusCode: 400 }
     );

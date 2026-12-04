@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "description": "Machine-readable live work queue. Passing entries are retained for 24 hours, then removed by pnpm features:prune; durable behavior and evidence remain in product specs and Git/PR history. See docs/FEATURES.md for rules.",
+  "description": "Machine-readable live work queue. Passing entries are retained for 24 hours, then removed by bun run features:prune; durable behavior and evidence remain in product specs and Git/PR history. See docs/FEATURES.md for rules.",
   "nextIds": {
-    "F": 173,
+    "F": 174,
     "DF": 13
   },
   "states": ["not_started", "active", "blocked", "passing"],
@@ -10,7 +10,7 @@
     {
       "id": "F170",
       "behavior": "Release Qyre 0.4.5 with the merged bug-audit fixes across all ten public packages.",
-      "verification": "pnpm verify:pr; required PR CI; verify all ten npm package versions and the GitHub release tag",
+      "verification": "bun run verify:pr; required PR CI; verify all ten npm package versions and the GitHub release tag",
       "state": "not_started",
       "commitHash": null,
       "evidence": "Local pnpm verify:pr passed on Node 22.23.3 with Postgres, MySQL, SQLite, and MongoDB; full E2E 32 passed, 55 project-specific skips. Conformance files run sequentially to avoid concurrent Postgres GRANT catalog updates. Remote CI and publication pending.",
@@ -27,6 +27,16 @@
       "blockedReason": null,
       "spec": "docs/exec-plans/completed/0012-dependency-updates.md",
       "completedAt": "2026-11-04T19:52:35.000Z"
+    },
+    {
+      "id": "F173",
+      "behavior": "Use Bun as the package manager and runtime: bun install/bun.lock, scripts, tests, E2E servers, and the published CLI run on Bun 1.4.5+; npm publishes the Bun-packed tarballs.",
+      "verification": "bun run verify:pr; packed CLI starts on Bun (scripts/verify-npm-package.mjs); required PR CI",
+      "state": "active",
+      "commitHash": null,
+      "evidence": "Local bun run verify:pr passed on Bun 1.4.5 with Postgres, MySQL, SQLite, and MongoDB: 34 package tasks, 11 smoke tests (4 expected skips), 32 full E2E tests (55 expected skips). bun.lock migrated from pnpm-lock.yaml with identical versions. Built CLI runs through the bun shebang. Remote CI pending.",
+      "blockedReason": null,
+      "spec": "docs/RELIABILITY.md"
     }
   ]
 }

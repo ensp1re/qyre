@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -35,4 +35,4 @@ if (shown.length > 0) {
   console.log("");
   for (const f of shown) console.log(line(f));
 }
-console.log("\nFull live entry: pnpm features <id>");
+console.log("\nFull live entry: bun run features <id>");

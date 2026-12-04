@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // Refuse direct pushes to main; feature work goes through a PR.
 
 import { readFileSync } from "node:fs";

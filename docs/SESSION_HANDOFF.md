@@ -24,7 +24,7 @@ entries. Validated by `scripts/check-handoff.mjs` and the harness size budget.
 
 - npm Trusted Publishing needs registration for `ensp1re/qyre`, workflow `release.yml`, for each
   public package. The 0.4.6 workflow failed authentication; local authenticated publication worked.
-- Use Node 22.22.2+, 24.15+ within Node 24, or 26+. CI runs Node 22. Type checks use TypeScript 7;
+- Use Bun 1.4.5+ from the repo root for install, scripts, tests, and the CLI. Type checks use TypeScript 7;
   lint/declaration tools use Microsoft's TypeScript 6 compatibility API via the `typescript` alias.
 - Playwright 1.64.1 and Chromium work from the default browser cache.
 - Web consumes UI/server/driver `dist/`; rebuild dependencies after changes. CLI bundles web assets

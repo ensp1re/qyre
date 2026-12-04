@@ -30,7 +30,7 @@ export default defineConfig({
     use: { ...devices["Desktop Chrome"], baseURL: `http://localhost:${project.port}` }
   })),
   webServer: E2E_PROJECTS.map((project) => ({
-    command: "pnpm exec tsx e2e/server.ts",
+    command: "bun e2e/server.ts",
     url: `http://localhost:${project.port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

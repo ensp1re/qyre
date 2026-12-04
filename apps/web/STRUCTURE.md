@@ -17,7 +17,7 @@ tests/                       mirrors src/ ownership, or directly imports a moved
 
 Dependency direction is `shared -> features -> app`: shared imports neither feature nor app code;
 features may import shared code but never another feature or app code; app composes all layers.
-`pnpm check:web-structure` enforces these rules. F143 deliberately leaves existing test files in
+`bun run check:web-structure` enforces these rules. F143 deliberately leaves existing test files in
 place while regrouping production source; a test outside its owner's new subfolder must directly
 import the same-named source module so ownership remains executable rather than inferred.
 

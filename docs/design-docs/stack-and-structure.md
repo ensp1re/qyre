@@ -9,7 +9,7 @@ and expanding to many engines. It must be legible to AI agents and friendly to o
 
 ## Decision
 
-- Monorepo with pnpm workspaces + Turborepo. Releases: `pnpm release` (`scripts/publish.mjs`) bumps
+- Monorepo with Bun workspaces + Turborepo. Releases: `bun run release` (`scripts/publish.mjs`) bumps
   versions; a `v*` tag runs `.github/workflows/release.yml`, which publishes with npm provenance.
 - Local server: Fastify (typed, fast, good plugin boundaries, simple static serving).
 - Frontend: React + Vite + TanStack Query + Tailwind + a shadcn-style `@qyre/ui` kit. Add a router
@@ -39,7 +39,7 @@ and expanding to many engines. It must be legible to AI agents and friendly to o
 - Cross-package types resolve via path mapping for typecheck and via built `dist` at runtime.
 - 2026-07-01: renamed `packages/db-adapter` -> `packages/drivers/contract` (`@qyre/driver-contract`)
   and `packages/db-postgres` -> `packages/drivers/postgres` (`@qyre/postgres`), and required a
-  `packages/drivers/*` entry in `pnpm-workspace.yaml` (its `packages/*` glob is one level only).
+  `packages/drivers/*` entry in the root `package.json` `workspaces` (its `packages/*` glob is one level only).
 
 ## Alternatives considered
 

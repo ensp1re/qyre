@@ -105,19 +105,93 @@ export function parseTimestampInstant(value: string): Date | undefined {
 
 export function jsonErrorWithLocation(error: unknown, source: string): string {
   const message = error instanceof Error ? error.message : "Invalid JSON.";
-  const reportedPosition = /position (\d+)/i.exec(message)?.[1];
-  const unexpectedToken = /Unexpected token '([^']+)'/i.exec(message)?.[1];
-  const inferredPosition = unexpectedToken ? source.lastIndexOf(unexpectedToken) : -1;
-  const offset = reportedPosition
-    ? Number(reportedPosition)
-    : /unexpected end/i.test(message)
-      ? source.length
-      : inferredPosition;
+  const offset = jsonErrorOffset(source);
   if (offset < 0) return message;
   const before = source.slice(0, offset);
   const line = before.split("\n").length;
   const column = offset - before.lastIndexOf("\n");
   return `${message} (line ${line}, column ${column})`;
+}
+
+/**
+ * Offset of the first JSON syntax error, or -1 if there is none. Only V8 puts a position in
+ * `JSON.parse` messages; JavaScriptCore (Safari, Bun) does not, so the source is scanned instead.
+ */
+function jsonErrorOffset(source: string): number {
+  let i = 0;
+  const fail = (): never => {
+    throw i;
+  };
+  const skipWhitespace = () => {
+    while (" \t\n\r".includes(source[i] || "x")) i++;
+  };
+  const expect = (char: string) => {
+    if (source[i] !== char) fail();
+    i++;
+  };
+  const string = () => {
+    expect('"');
+    while (source[i] !== '"') {
+      if (i >= source.length || source[i]! < " ") fail();
+      if (source[i] === "\\") {
+        i++;
+        if (source[i] === "u") {
+          for (let digit = 0; digit < 4; digit++) {
+            i++;
+            if (!/[0-9a-f]/i.test(source[i] ?? "")) fail();
+          }
+        } else if (!'"\\/bfnrt'.includes(source[i] || "x")) fail();
+      }
+      i++;
+    }
+    i++;
+  };
+  const value = (): void => {
+    skipWhitespace();
+    const first = source[i];
+    if (first === "{" || first === "[") {
+      const close = first === "{" ? "}" : "]";
+      i++;
+      skipWhitespace();
+      if (source[i] === close) {
+        i++;
+        return;
+      }
+      for (;;) {
+        if (first === "{") {
+          skipWhitespace();
+          string();
+          skipWhitespace();
+          expect(":");
+        }
+        value();
+        skipWhitespace();
+        if (source[i] === close) {
+          i++;
+          return;
+        }
+        expect(",");
+      }
+    }
+    if (first === '"') return string();
+    for (const word of ["true", "false", "null"]) {
+      if (first === word[0]) {
+        for (const char of word) expect(char);
+        return;
+      }
+    }
+    const number = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
+    number.lastIndex = i;
+    if (!number.test(source)) fail();
+    i = number.lastIndex;
+  };
+  try {
+    value();
+    skipWhitespace();
+    return i < source.length ? i : -1;
+  } catch (offset) {
+    return offset as number;
+  }
 }
 
 function intervalObjectText(value: unknown): string | undefined {

@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { dirname, delimiter } from "node:path";
@@ -28,9 +28,9 @@ const env = {
 };
 
 console.log("Databases are healthy. Running the complete local PR gate...");
-run("pnpm", ["check:quiet"], env);
-run("pnpm", ["test:e2e"], env);
-run("pnpm", ["test:e2e:full"], env);
+run("bun", ["run", "check:quiet"], env);
+run("bun", ["run", "test:e2e"], env);
+run("bun", ["run", "test:e2e:full"], env);
 console.log("PR verification passed: checks, build, smoke E2E, and full E2E.");
 
 function findDocker() {

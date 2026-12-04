@@ -7,7 +7,7 @@ description: Use for every Qyre code change, refactor, file creation, or test ad
 
 ## Workflow
 
-1. Run `pnpm context [feature-id]`. Do not read all of `FEATURES.json`, completed plans, or broad
+1. Run `bun run context [feature-id]`. Do not read all of `FEATURES.json`, completed plans, or broad
    documentation at startup.
 2. Locate the target with `rg --files`, then `rg -n` for the symbol. Read only the owning module,
    direct dependencies, tests, and routed documents needed for the change.
@@ -42,6 +42,6 @@ description: Use for every Qyre code change, refactor, file creation, or test ad
 
 ## Delivery
 
-- Run `pnpm verify:pr` before committing. Use the local Docker stack when it is available.
+- Run `bun run verify:pr` before committing. Use the local Docker stack when it is available.
 - Push normally and let the pre-push hook repeat the authoritative gate. Never use `--no-verify`.
 - Open a draft PR, verify CI, then record its URL and pushed commit before marking work passing.

@@ -22,7 +22,7 @@ assignees: ""
 - Qyre version (`npx qyre --version` or the npm version):
 - Database engine and version (Postgres/MySQL/SQLite/MongoDB):
 - OS:
-- Node version (`node -v`):
+- Bun version (`bun -v`):
 
 ## Anything else
 

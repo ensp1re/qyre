@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,8 +47,8 @@ for (const skill of skills) {
 
 const agents = readFileSync(resolve(root, "AGENTS.md"), "utf8");
 for (const required of [
-  "pnpm context",
-  "pnpm verify:pr",
+  "bun run context",
+  "bun run verify:pr",
   "Cross-engine parity",
   "docs/CODE_ORGANIZATION.md",
   "Before starting a non-trivial change",

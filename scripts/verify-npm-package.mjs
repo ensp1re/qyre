@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -44,14 +44,14 @@ function waitForReady(child) {
 }
 
 console.log("Building @qyre/web and @qyre/qyre fresh...");
-run("pnpm", ["--filter", "@qyre/web", "build"]);
-run("pnpm", ["--filter", "@qyre/qyre", "build"]);
+run("bun", ["run", "--filter", "@qyre/web", "build"]);
+run("bun", ["run", "--filter", "@qyre/qyre", "build"]);
 
 const packDir = mkdtempSync(join(tmpdir(), "qyre-verify-pack-"));
 const standaloneDir = mkdtempSync(join(tmpdir(), "qyre-verify-standalone-"));
 
-console.log("Packing the @qyre/qyre package (same tarball `pnpm publish` would produce)...");
-execFileSync("pnpm", ["pack", "--pack-destination", packDir], { cwd: cliRoot });
+console.log("Packing the @qyre/qyre package (same tarball `bun run release` publishes)...");
+execFileSync("bun", ["pm", "pack", "--destination", packDir], { cwd: cliRoot });
 const tarball = readdirSync(packDir)[0];
 
 execFileSync("tar", ["-xzf", join(packDir, tarball), "-C", standaloneDir]);
@@ -90,7 +90,7 @@ console.log("READY");
 );
 
 console.log("Starting the packed server standalone (outside this repo entirely)...");
-const child = spawn("node", [harnessPath], { cwd: extractedRoot });
+const child = spawn("bun", [harnessPath], { cwd: extractedRoot });
 
 try {
   await waitForReady(child);

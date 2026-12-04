@@ -854,22 +854,24 @@ describe("PostgresAdapter integration", () => {
     }
   });
 
-  it("survives an idle pooled connection being dropped by the database", async () => {
-    await adapter.ping();
-
+  /**
+   * Terminates the adapter's own idle pooled connection. Other suites share this database in
+   * parallel, so picking any idle connection could kill theirs instead.
+   */
+  async function terminateAdapterConnection(): Promise<void> {
+    const pid = Number((await adapter.runQuery("SELECT pg_backend_pid() AS pid")).rows[0]?.pid);
     const admin = new Pool({ connectionString: databaseUrl });
     try {
-      const { rows } = await admin.query<{ pid: number }>(
-        `SELECT pid FROM pg_stat_activity
-         WHERE datname = current_database() AND state = 'idle' AND pid <> pg_backend_pid()
-         ORDER BY pid DESC LIMIT 1`
-      );
-      const pid = rows[0]?.pid;
-      expect(pid).toBeDefined();
       await admin.query("SELECT pg_terminate_backend($1)", [pid]);
     } finally {
       await admin.end();
     }
+  }
+
+  it("survives an idle pooled connection being dropped by the database", async () => {
+    await adapter.ping();
+
+    await terminateAdapterConnection();
 
     await new Promise((resolve) => setTimeout(resolve, 200));
     expect(await adapter.ping()).toBe(true);
@@ -882,19 +884,7 @@ describe("PostgresAdapter integration", () => {
     try {
       await adapter.ping();
 
-      const admin = new Pool({ connectionString: databaseUrl });
-      try {
-        const { rows } = await admin.query<{ pid: number }>(
-          `SELECT pid FROM pg_stat_activity
-           WHERE datname = current_database() AND state = 'idle' AND pid <> pg_backend_pid()
-           ORDER BY pid DESC LIMIT 1`
-        );
-        const pid = rows[0]?.pid;
-        expect(pid).toBeDefined();
-        await admin.query("SELECT pg_terminate_backend($1)", [pid]);
-      } finally {
-        await admin.end();
-      }
+      await terminateAdapterConnection();
 
       await new Promise((resolve) => setTimeout(resolve, 200));
       expect(events).toEqual([

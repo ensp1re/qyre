@@ -5,10 +5,10 @@ choose, no account, no heavy GUI to install.**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/ensp1re/qyre/ci.yml?branch=main&label=CI)](https://github.com/ensp1re/qyre/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/qyre.svg)](https://www.npmjs.com/package/qyre)
-[![node](https://img.shields.io/badge/node-%3E%3D22.22.2-brightgreen.svg)](package.json)
+[![bun](https://img.shields.io/badge/bun-%3E%3D1.4.5-brightgreen.svg)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Current release: [`v0.4.6`](https://github.com/ensp1re/qyre/releases/tag/v0.4.6)
+Current release: [`v0.5.0`](https://github.com/ensp1re/qyre/releases/tag/v0.5.0)
 
 Requires [Bun](https://bun.sh) **1.4.5+** on your `PATH`; the CLI runs on Bun. `bunx qyre` and
 `npx qyre` both work.
@@ -32,19 +32,20 @@ That one command detects which engine you pointed it at, starts a local server b
 `127.0.0.1`, and opens your browser straight into a dense, VS Code-style IDE for the connection.
 Nothing is installed globally, nothing phones home, and closing the terminal ends the session.
 
-## Upgrading to 0.4.6
+## Upgrading to 0.5.0
 
-This release updates dependencies and includes compatibility changes:
+This release moves Qyre from Node to Bun and is a breaking change:
 
-- Upgrade from Node 20 to one of the supported Node versions above before updating Qyre.
-- SQLite uses bundled native binaries on supported platforms; switching Node versions no longer
-  requires rebuilding the SQLite driver.
+- Install [Bun](https://bun.sh) 1.4.5 or newer before updating Qyre. Node alone no longer runs the
+  CLI, and every `@qyre/*` package requires Bun 1.4.5+.
+- `npx qyre` keeps working when Bun is on your `PATH`; `bunx qyre` works too.
+- SQLite still uses bundled native binaries on supported platforms; no rebuild is needed.
 - Applications that use `@qyre/ui` must use React 19.
 
 To run this release explicitly:
 
 ```bash
-npx qyre@0.4.6
+bunx qyre@0.5.0
 ```
 
 ## What you get
@@ -180,7 +181,7 @@ bun run check        # format, lint, typecheck, test, build, project-state check
 bun run dev          # run packages in watch mode
 ```
 
-Full setup - Node version, the Docker test-database stack, E2E suites - is in
+Full setup - Bun version, the Docker test-database stack, E2E suites - is in
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Repository map

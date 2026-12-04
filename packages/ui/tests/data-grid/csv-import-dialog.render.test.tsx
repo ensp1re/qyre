@@ -1,5 +1,5 @@
 import type { CsvImportInspection, CsvImportResult } from "@qyre/core";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { CsvImportDialog } from "../../src/data-grid/transfer/csv-import-dialog.js";
 import { chooseSelect } from "../support/select.js";
@@ -57,20 +57,18 @@ describe("CsvImportDialog (component rendering, F117)", () => {
     });
     fireEvent.change(screen.getByLabelText("1. Choose file"), { target: { files: [file] } });
 
-    await waitFor(() => expect(onInspect).toHaveBeenCalledWith(file));
-    expect(screen.getByLabelText("Map name")).toHaveTextContent("name");
+    expect(await screen.findByLabelText("Map name")).toHaveTextContent("name");
+    expect(onInspect).toHaveBeenCalledWith(file);
     chooseSelect("Map Age", "age (int4)");
     fireEvent.click(screen.getByRole("button", { name: "Dry run" }));
 
-    await waitFor(() =>
-      expect(onValidate).toHaveBeenCalledWith(file, { name: "name", Age: "age" })
-    );
-    expect(screen.getByText(/Line 3 · age/)).toBeInTheDocument();
+    expect(await screen.findByText(/Line 3 · age/)).toBeInTheDocument();
+    expect(onValidate).toHaveBeenCalledWith(file, { name: "name", Age: "age" });
     fireEvent.click(screen.getByRole("button", { name: "Import 1 valid row(s)" }));
 
-    await waitFor(() => expect(onImport).toHaveBeenCalledOnce());
+    expect(await screen.findByText("1 inserted")).toBeInTheDocument();
+    expect(onImport).toHaveBeenCalledOnce();
     expect(onImported).toHaveBeenCalledOnce();
-    expect(screen.getByText("1 inserted")).toBeInTheDocument();
   });
 
   it("rejects an oversized file before calling the server", async () => {

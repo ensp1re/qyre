@@ -1,6 +1,6 @@
 {
   "name": "@qyre/postgres",
-  "version": "0.4.6",
+  "version": "0.5.0",
   "type": "module",
   "description": "PostgreSQL adapter for Qyre.",
   "license": "MIT",

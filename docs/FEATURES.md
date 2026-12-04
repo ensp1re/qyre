@@ -1,7 +1,7 @@
 # Live feature queue
 
-[`FEATURES.json`](FEATURES.json) stores current work, not permanent history. Use `pnpm features` for
-the compact queue and `pnpm features <id>` for one full entry.
+[`FEATURES.json`](FEATURES.json) stores current work, not permanent history. Use `bun run features` for
+the compact queue and `bun run features <id>` for one full entry.
 
 ## Entry contract
 
@@ -14,12 +14,12 @@ pushed commit/PR is recorded.
 
 ## Retention
 
-Run `pnpm features:prune` during session closeout. It removes passing entries completed more than
+Run `bun run features:prune` during session closeout. It removes passing entries completed more than
 24 hours ago. This is deliberately not a CI validation step: time passing must not make an
 otherwise unchanged build fail.
 
 Durable behavior stays in product specs; implementation and verification evidence stay in Git and
-PR history. `nextIds` remains after pruning so IDs are never reused. `pnpm features:prune --dry-run`
+PR history. `nextIds` remains after pruning so IDs are never reused. `bun run features:prune --dry-run`
 previews removal.
 
 ## Rules enforced by `check-features`

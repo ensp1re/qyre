@@ -13,7 +13,7 @@ explicitly not applicable? Cross-engine parity is checked in review. -->
 
 ## Verification
 
-<!-- Paste the commands you ran and their outcome. `pnpm verify:pr` (Node 22,
+<!-- Paste the commands you ran and their outcome. `bun run verify:pr` (Bun 1.4.5+,
 Docker running) is the pre-push gate and the fastest way to match CI. -->
 
-- [ ] `pnpm verify:pr` passes locally
+- [ ] `bun run verify:pr` passes locally

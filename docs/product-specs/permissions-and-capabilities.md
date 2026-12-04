@@ -243,11 +243,11 @@ shell + e2e guard"), not here. The target shape F097 builds toward:
 
 ## Acceptance criteria
 
-This is a spec-only slice (`verification: pnpm check:state`) - no adapter, route, or type
+This is a spec-only slice (`verification: bun run check:state`) - no adapter, route, or type
 implementation lands with F090 itself. The criteria below are what this document must fix so
 F091-F097 can build against it without re-deciding anything:
 
-- `docs/product-specs/index.md` lists this spec, and `pnpm check:state` passes with no other files
+- `docs/product-specs/index.md` lists this spec, and `bun run check:state` passes with no other files
   changed.
 - The exact shape of `ConnectionCapabilities`, `ReadOnlyReason`, and `TablePermissions` is fixed
   precisely enough that F091 ("capability plumbing") can add them to

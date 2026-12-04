@@ -433,10 +433,10 @@ table, column?, indexName?, durationMs, outcome: "success" | "rejected" | "error
 
 ## Acceptance criteria
 
-This is a spec-only slice (`verification: pnpm check:state`) - no adapter, route, or type
+This is a spec-only slice (`verification: bun run check:state`) - no adapter, route, or type
 implementation lands with F109 itself, matching F090's and F098's precedent exactly.
 
-- `docs/product-specs/index.md` lists this spec, and `pnpm check:state` passes with no other files
+- `docs/product-specs/index.md` lists this spec, and `bun run check:state` passes with no other files
   changed.
 - `SchemaDdlApi`'s exact shape (table/column/index lifecycle methods, `ColumnDefinition`/
   `IndexDefinition`), and MongoDB's column-operations exclusion, is fixed precisely enough that

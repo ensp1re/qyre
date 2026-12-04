@@ -7,12 +7,12 @@ pre-commit:
   commands:
     format:
       glob: "*.{ts,tsx,js,mjs,json,md,css,yml,yaml}"
-      run: pnpm prettier --check {staged_files}
+      run: bun run prettier --check {staged_files}
     lint:
       glob: "*.{ts,tsx,js,mjs}"
-      run: pnpm eslint {staged_files}
+      run: bun run eslint {staged_files}
     typecheck:
-      run: pnpm typecheck
+      run: bun run typecheck
 
 pre-push:
   commands:
@@ -23,4 +23,4 @@ pre-push:
       run: node scripts/check-no-direct-main-push.mjs
     full-check:
       # Detect/start the local DB stack and run checks plus smoke/full E2E. Never bypass this hook.
-      run: pnpm verify:pr
+      run: bun run verify:pr

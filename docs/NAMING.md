@@ -34,7 +34,7 @@ intentional open-source project. These rules are enforced by review and, where p
 ## Commands
 
 - Product CLI behavior is invoked as `qyre <target>`.
-- Repository maintenance is invoked as `pnpm <script>` (e.g. `pnpm check`).
+- Repository maintenance is invoked as `bun run <script>` (e.g. `bun run check`).
 
 ## Features
 
@@ -72,5 +72,5 @@ intentional open-source project. These rules are enforced by review and, where p
 
 - A package's public API is whatever it exports from `src/index.ts`.
 - Public API names must be documented in the package README or a product spec before being treated
-  as stable. Breaking changes require a `minor`/`major` bump via `pnpm release`
+  as stable. Breaking changes require a `minor`/`major` bump via `bun run release`
   (`scripts/publish.mjs`).

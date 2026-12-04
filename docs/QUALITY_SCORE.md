@@ -13,7 +13,7 @@ Scale: `A` verified/stable, `B` working with bounded debt, `C` material risk, `D
 | Server                 | B     | Route/integration tests and live DB CI         | Keep new routes/services in their domain folders           |
 | Web app                | A     | Enforced layers, 22 unit tests, Playwright E2E | Keep app composition below its current size boundary       |
 | UI                     | B     | Render/unit tests and accessibility E2E        | Keep new components in the existing responsibility folders |
-| Agent harness          | A     | `pnpm check:state`, tracked skills, PR gate    | Monitor context and verification cost                      |
+| Agent harness          | A     | `bun run check:state`, tracked skills, PR gate | Monitor context and verification cost                      |
 
 ## Current structural pressure
 
@@ -26,7 +26,7 @@ Scale: `A` verified/stable, `B` working with bounded debt, `C` material risk, `D
 
 Track only measurements that can drive a decision:
 
-- startup context bytes (`pnpm context` output versus direct document reads);
+- startup context bytes (`bun run context` output versus direct document reads);
 - repeated file reads/tool retries;
 - verification retries;
 - missed-rule or wrong-file-placement review findings;

@@ -9,8 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "check:structure": "node ../../scripts/check-web-structure.mjs",
-    "test": "pnpm check:structure && vitest run --passWithNoTests",
+    "check:structure": "bun ../../scripts/check-web-structure.mjs",
+    "test": "bun run check:structure && vitest run --passWithNoTests",
     "clean": "rimraf dist .turbo"
   },
   "dependencies": {

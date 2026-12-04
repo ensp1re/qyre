@@ -5,6 +5,7 @@ import {
   isExactNumericText,
   isExactTimeText,
   isExactTimestampText,
+  jsonErrorWithLocation,
   mutationValueText,
   parseMutationDraft,
   parseTimestampInstant,
@@ -81,6 +82,10 @@ describe("mutation editor exact values", () => {
       mutationEditorCapability("jsonb", "postgres")
     );
     expect(json).toMatchObject({ valid: false, error: expect.stringMatching(/line 3/i) });
+    expect(jsonErrorWithLocation(new Error("bad"), '[\n  "a\\q"\n]')).toBe(
+      "bad (line 2, column 6)"
+    );
+    expect(jsonErrorWithLocation(new Error("bad"), '{"a": [1, 2]}  ')).toBe("bad");
 
     const arrayCapability = mutationEditorCapability("ARRAY", "postgres", {
       elementDataType: "text"

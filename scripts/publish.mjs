@@ -1,6 +1,7 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -48,6 +49,14 @@ function run(command, commandArgs, options = {}) {
   }
 }
 
+/** Bun packs (resolving workspace:* versions); npm publishes, keeping CI trusted publishing and provenance. */
+function publishPackage(pkg, extraArgs = []) {
+  const packDir = mkdtempSync(join(tmpdir(), "qyre-publish-"));
+  run("bun", ["pm", "pack", "--quiet", "--destination", packDir], { cwd: pkg.path });
+  const [tarball] = readdirSync(packDir);
+  run("npm", ["publish", join(packDir, tarball), "--access", "public", ...extraArgs]);
+}
+
 function runCapture(command, commandArgs) {
   return execFileSync(command, commandArgs, { cwd: repoRoot, encoding: "utf8" }).trim();
 }
@@ -62,7 +71,13 @@ if (gitStatus) {
   process.exit(1);
 }
 
-const workspacePackages = JSON.parse(runCapture("pnpm", ["-r", "list", "--json", "--depth", "-1"]));
+const workspacePackages = readPackageJson(join(repoRoot, "package.json"))
+  .workspaces.flatMap((pattern) => {
+    const parent = join(repoRoot, pattern.replace(/\/\*$/, ""));
+    return readdirSync(parent).map((dir) => join(parent, dir));
+  })
+  .filter((path) => existsSync(join(path, "package.json")))
+  .map((path) => ({ ...readPackageJson(join(path, "package.json")), path }));
 const publishable = workspacePackages.filter((pkg) => pkg.private !== true);
 
 const missingFromOrder = publishable.filter((pkg) => !PUBLISH_ORDER.includes(pkg.name));
@@ -90,7 +105,7 @@ if (onlyPackage) {
     console.log("\nDry run: stopping before publish.");
     process.exit(0);
   }
-  run("pnpm", ["publish", "--access", "public"], { cwd: pkg.path });
+  publishPackage(pkg);
   console.log(`\nPublished ${pkg.name}@${version}.`);
   process.exit(0);
 }
@@ -120,16 +135,14 @@ if (bumpType === "publish") {
   }
 
   if (!ci) {
-    run("pnpm", ["check"]);
+    run("bun", ["run", "check"]);
 
     run("git", ["tag", `v${currentVersion}`]);
   }
 
-  const publishArgs = ["publish", "--access", "public"];
-  if (ci) publishArgs.push("--provenance", "--no-git-checks");
   for (const pkg of orderedPackages) {
     console.log(`Publishing ${pkg.name}@${currentVersion}...`);
-    run("pnpm", publishArgs, { cwd: pkg.path });
+    publishPackage(pkg, ci ? ["--provenance"] : []);
   }
 
   console.log(
@@ -169,7 +182,9 @@ for (const pkg of orderedPackages) {
   writeFileSync(pkgJsonPath, `${JSON.stringify(pkgJson, null, 2)}\n`);
 }
 
-run("pnpm", ["check"]);
+// bun.lock records workspace versions; refresh it here so the bump does not leave a later lock diff.
+run("bun", ["install"]);
+run("bun", ["run", "check"]);
 
 const branchName = `chore/release-v${nextVersion}`;
 run("git", ["checkout", "-b", branchName]);
@@ -196,5 +211,5 @@ try {
 console.log(
   `\nRelease branch "${branchName}" created and PR opened successfully!\n` +
     `Once the PR is merged into main, checkout main, pull the latest changes, and run:\n` +
-    `  pnpm release publish`
+    `  bun run release publish`
 );

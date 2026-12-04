@@ -6,27 +6,27 @@ feature tracking, definition of done) that this file only summarizes.
 
 ## Prerequisites
 
-- Node.js 22.22.2+, 24.15+, or 26+ (`package.json` `engines`); CI and releases build on Node 22.
-  The `better-sqlite3` `^13` package includes portable native binaries for supported platforms;
-  no install-time compilation or rebuild after switching Node majors is needed.
-- [pnpm](https://pnpm.io/) (version pinned in `package.json`'s `packageManager` field)
+- [Bun](https://bun.sh/) 1.4.5+ (version pinned in `package.json`'s `packageManager` field). Bun
+  installs dependencies and runs the CLI, server, scripts, and tests; run scripts from the repo
+  root so `bunfig.toml` applies. The `better-sqlite3` `^13` package includes portable native
+  binaries for supported platforms, so no install-time compilation is needed.
 - Type checks use TypeScript 7 (`tsc`). The `typescript` dependency aliases Microsoft's
   TypeScript 6 compatibility package for ESLint and declaration builds, which need its compiler API.
 - [Docker](https://www.docker.com/) - needed for the Postgres/MySQL/MongoDB integration suites and
-  for the pre-push gate (`pnpm verify:pr` starts the compose stack); not for SQLite-only or
+  for the pre-push gate (`bun run verify:pr` starts the compose stack); not for SQLite-only or
   UI-only work
 
 ## Setup
 
 ```bash
-pnpm install
-pnpm exec playwright install chromium
-pnpm verify:pr   # starts/checks DBs; checks, build, smoke E2E, full E2E
+bun install
+bunx playwright install chromium
+bun run verify:pr   # starts/checks DBs; checks, build, smoke E2E, full E2E
 ```
 
-**`pnpm check` needs the test databases below**: the Postgres/MySQL/MongoDB adapter integration
-suites run as part of `pnpm test` and fail loudly if their `QYRE_TEST_*` env var is unset (SQLite
-and pure unit tests need nothing external). The pre-push git hook runs the full `pnpm verify:pr`
+**`bun run check` needs the test databases below**: the Postgres/MySQL/MongoDB adapter integration
+suites run as part of `bun run test` and fail loudly if their `QYRE_TEST_*` env var is unset (SQLite
+and pure unit tests need nothing external). The pre-push git hook runs the full `bun run verify:pr`
 gate - it locates Docker, starts missing compose services, and runs checks plus smoke and full
 E2E, so Docker must be available in the shell you push from.
 
@@ -42,12 +42,12 @@ docker compose up -d
 ```
 
 Root test/check commands load `.env` automatically without overriding values already exported by
-CI or the current shell. `pnpm verify:pr` also supplies the standard local URLs automatically:
+CI or the current shell. `bun run verify:pr` also supplies the standard local URLs automatically:
 
 ```bash
-pnpm test              # unit + integration tests (Postgres/MySQL/MongoDB tests need the env vars)
-pnpm test:e2e           # smoke E2E, no database required
-pnpm test:e2e:full      # full E2E journey, needs Postgres/MySQL/MongoDB env vars
+bun run test              # unit + integration tests (Postgres/MySQL/MongoDB tests need the env vars)
+bun run test:e2e           # smoke E2E, no database required
+bun run test:e2e:full      # full E2E journey, needs Postgres/MySQL/MongoDB env vars
 ```
 
 Integration tests fail loudly (not skip silently) if their database's env var is unset - see
@@ -55,7 +55,7 @@ Integration tests fail loudly (not skip silently) if their database's env var is
 
 ## Running the app itself
 
-`qyre <target>` (or `pnpm dev` for the packages in watch mode) takes a database connection
+`qyre <target>` (or `bun run dev` for the packages in watch mode) takes a database connection
 string or a SQLite file path as its argument - it doesn't need any of the `QYRE_TEST_*` env vars
 above, those are only for this repo's own test suite.
 
@@ -66,15 +66,15 @@ above, those are only for this repo's own test suite.
 - [`docs/NAMING.md`](docs/NAMING.md) - naming rules for packages, files, features.
 - [`docs/CODE_ORGANIZATION.md`](docs/CODE_ORGANIZATION.md) - where things live inside a package.
 
-Formatting and linting are enforced by `pnpm check` (Prettier + ESLint) and a pre-commit hook
-(Lefthook) - `pnpm check` before opening a PR is the fastest way to catch anything CI would.
+Formatting and linting are enforced by `bun run check` (Prettier + ESLint) and a pre-commit hook
+(Lefthook) - `bun run check` before opening a PR is the fastest way to catch anything CI would.
 
 ## Submitting a change
 
 - Work on a branch, not directly on `main`.
 - Keep PRs focused - one feature or fix per PR is easier to review than a bundle of unrelated
   changes.
-- Run `pnpm verify:pr` before committing. It verifies Docker, starts missing compose services, and
+- Run `bun run verify:pr` before committing. It verifies Docker, starts missing compose services, and
   runs checks plus smoke/full E2E.
 - Push normally. Never use `--no-verify`; fix a failing pre-push gate instead of bypassing it.
 - Open a draft PR, wait for both CI jobs, and record the PR/check evidence before marking the

@@ -3,38 +3,38 @@
   "configurations": [
     {
       "name": "web-dev",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "@qyre/web", "dev"],
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "--filter", "@qyre/web", "dev"],
       "port": 5173
     },
     {
       "name": "qyre-preview-postgres",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["exec", "tsx", ".local/preview-server.mjs"],
+      "runtimeExecutable": "bun",
+      "runtimeArgs": [".local/preview-server.mjs"],
       "port": 8899
     },
     {
       "name": "qyre-preview-mysql",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["exec", "tsx", ".local/preview-server-mysql.mjs"],
+      "runtimeExecutable": "bun",
+      "runtimeArgs": [".local/preview-server-mysql.mjs"],
       "port": 8898
     },
     {
       "name": "qyre-preview-mongo",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["exec", "tsx", ".local/preview-server-mongo.mjs"],
+      "runtimeExecutable": "bun",
+      "runtimeArgs": [".local/preview-server-mongo.mjs"],
       "port": 8897
     },
     {
       "name": "qyre-preview-unconfigured",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["exec", "tsx", ".local/preview-server-unconfigured.mjs"],
+      "runtimeExecutable": "bun",
+      "runtimeArgs": [".local/preview-server-unconfigured.mjs"],
       "port": 8896
     },
     {
       "name": "qyre-preview-demo",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["exec", "tsx", ".local/preview-server-demo.mjs"],
+      "runtimeExecutable": "bun",
+      "runtimeArgs": [".local/preview-server-demo.mjs"],
       "port": 8895
     }
   ]

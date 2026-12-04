@@ -452,10 +452,10 @@ scope:
 
 ## Acceptance criteria
 
-This is a spec-only slice (`verification: pnpm check:state`) - no adapter, route, or type
+This is a spec-only slice (`verification: bun run check:state`) - no adapter, route, or type
 implementation lands with F098 itself, matching F090's precedent exactly.
 
-- `docs/product-specs/index.md` lists this spec, and `pnpm check:state` passes with no other files
+- `docs/product-specs/index.md` lists this spec, and `bun run check:state` passes with no other files
   changed.
 - `RowMutationApi`'s exact shape (`insertRow`/`updateRowByKey`/`deleteRowsByKey`, their
   result types, and the `matched`/`deleted`-count "stale row" semantics) is fixed precisely enough

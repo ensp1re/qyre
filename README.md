@@ -10,7 +10,8 @@ choose, no account, no heavy GUI to install.**
 
 Current release: [`v0.4.6`](https://github.com/ensp1re/qyre/releases/tag/v0.4.6)
 
-Requires Node.js **22.22.2+ within Node 22, 24.15+ within Node 24, or Node 26+**.
+Requires [Bun](https://bun.sh) **1.4.5+** on your `PATH`; the CLI runs on Bun. `bunx qyre` and
+`npx qyre` both work.
 
 ```bash
 npx qyre postgres://user:pass@localhost:5432/mydb
@@ -174,9 +175,9 @@ troubleshooting a connection.
 ## Quick start (development)
 
 ```bash
-pnpm install
-pnpm check        # format, lint, typecheck, test, build, project-state checks
-pnpm dev          # run packages in watch mode
+bun install
+bun run check        # format, lint, typecheck, test, build, project-state checks
+bun run dev          # run packages in watch mode
 ```
 
 Full setup - Node version, the Docker test-database stack, E2E suites - is in

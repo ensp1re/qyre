@@ -18,7 +18,7 @@ description: Use for every Qyre response and verification run. Minimize response
 
 ## Commands
 
-- Start with `pnpm context`; read only routed files and matched symbol ranges.
-- Prefer `pnpm check:quiet`; use `pnpm verify:pr` for delivery.
+- Start with `bun run context`; read only routed files and matched symbol ranges.
+- Prefer `bun run check:quiet`; use `bun run verify:pr` for delivery.
 - Cap successful output. Show only actionable failure lines.
 - Do not reread unchanged files or rerun a passing check without a change.

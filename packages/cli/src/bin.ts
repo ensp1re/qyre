@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { InvalidConnectionTargetError } from "@qyre/core";
 import { CommanderError } from "commander";
 import { main } from "./index.js";

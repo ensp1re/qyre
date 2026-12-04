@@ -1,6 +1,6 @@
 {
   "name": "@qyre/driver-contract",
-  "version": "0.4.6",
+  "version": "0.5.0",
   "type": "module",
   "description": "Engine-agnostic database adapter contracts for Qyre.",
   "license": "MIT",

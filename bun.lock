@@ -55,7 +55,7 @@
     },
     "packages/cli": {
       "name": "@qyre/qyre",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "bin": {
         "qyre": "./dist/bin.js",
       },
@@ -83,7 +83,7 @@
     },
     "packages/core": {
       "name": "@qyre/core",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "dependencies": {
         "zod": "^4.6.7",
       },
@@ -93,7 +93,7 @@
     },
     "packages/drivers/contract": {
       "name": "@qyre/driver-contract",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "dependencies": {
         "@qyre/core": "workspace:*",
       },
@@ -103,7 +103,7 @@
     },
     "packages/drivers/mongodb": {
       "name": "@qyre/mongodb",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "dependencies": {
         "@qyre/core": "workspace:*",
         "@qyre/driver-contract": "workspace:*",
@@ -117,7 +117,7 @@
     },
     "packages/drivers/mysql": {
       "name": "@qyre/mysql",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "dependencies": {
         "@qyre/core": "workspace:*",
         "@qyre/driver-contract": "workspace:*",
@@ -130,7 +130,7 @@
     },
     "packages/drivers/postgres": {
       "name": "@qyre/postgres",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "dependencies": {
         "@qyre/core": "workspace:*",
         "@qyre/driver-contract": "workspace:*",
@@ -145,7 +145,7 @@
     },
     "packages/drivers/sqlite": {
       "name": "@qyre/sqlite",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "dependencies": {
         "@qyre/core": "workspace:*",
         "@qyre/driver-contract": "workspace:*",
@@ -160,7 +160,7 @@
     },
     "packages/qyre": {
       "name": "qyre",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "bin": {
         "qyre": "./bin.js",
       },
@@ -170,7 +170,7 @@
     },
     "packages/server": {
       "name": "@qyre/server",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "dependencies": {
         "@fastify/compress": "^9.3.0",
         "@fastify/multipart": "^10.1.7",
@@ -223,7 +223,7 @@
     },
     "packages/ui": {
       "name": "@qyre/ui",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "dependencies": {
         "@codemirror/autocomplete": "^6.20.4",
         "@codemirror/lang-sql": "^6.10.0",
